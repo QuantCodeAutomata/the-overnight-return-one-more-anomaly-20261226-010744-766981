@@ -8,8 +8,10 @@ authors and gives no date.
 **No exhibit of the paper is reproduced yet.** The four experiments need daily open
 and close prices from the QuantX Dataloader. On 2026-12-26 the TLS certificate of
 `quantx-api.limex.pro` was expired (valid until 2026-12-24 23:59:59 GMT), so no
-secure connection could be made and no price was loaded. There are therefore no
-estimates and no verdicts to compare with the paper.
+secure connection could be made and no price was loaded; it was still expired at the
+last check at 05:41 UTC. There are therefore no estimates, and every metric of
+Exhibits 1-5 has the verdict **not reproduced** because it was not computed, not
+because it disagrees with the paper.
 
 What was checked:
 
@@ -18,6 +20,14 @@ What was checked:
 - The estimators and the panel construction pass their tests on simulated bars with
   known coefficients. This verifies the code; it is not evidence about the paper's
   findings.
+
+What was not checked:
+
+- The bar download has never run against the live service, so it may need corrections
+  on first use. Its download time for the full universe has not been measured.
+- `reproduce.sh` and `python -m pytest` fail at the test that loads real bars while
+  the certificate is expired. `python -m pytest -m "not market_data"` and
+  `python -m exp.universe` do not need the bars.
 
 ## Universe
 
