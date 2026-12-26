@@ -1,0 +1,5 @@
+exchange,stocks,listed_at_snapshot,delisted_before,earliest_delisting_year,shares_from_listing,shares_from_filing,shares_missing
+All Stocks,8106,6584,1522,2003,2641,884,4581
+NYSE,2959,2639,320,2003,2639,20,300
+AMEX,968,782,186,2003,2,123,843
+NASDAQ,4179,3163,1016,2003,0,741,3438
